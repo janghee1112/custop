@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUSTOP | 집중을 지키고, 시간을 이해하다</title>
+  <meta name="description" content="할 일을 정하고 공부를 시작하세요. 딴짓할 땐 펫이 알려주고, 끝나면 어디에 시간을 썼는지 보여주는 macOS 앱 CUSTOP.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CUSTOP | 집중을 지키고, 시간을 이해하다">
+  <meta property="og:description" content="딴짓할 땐 펫이 알려주고, 끝나면 어디에 시간을 썼는지 보여주는 macOS 앱.">
+  
+  <meta name="theme-color" content="#F8F7F3">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/mockups.css">
+</head>
+<body>
+  <a class="skip-link" href="#context">본문으로 건너뛰기</a>
+
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="logo" href="#top" aria-label="CUSTOP 처음으로">CUSTOP</a>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴" data-site-nav>
+        <a href="#context">기능</a>
+        <a href="privacy.html">개인정보</a>
+        <a href="#faq">FAQ</a>
+        <a href="support.html">지원</a>
+      </nav>
+      
+      <span class="header-cta">
+        <a class="btn btn--small" aria-describedby="download-state" href="https://github.com/janghee1112/custop/releases/download/v0.8.43/CUSTOP-0.8.43-macOS26-AppleSilicon.zip">macOS 다운로드</a>
+      </span>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기" hidden>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    
+    <div class="journey" data-journey>
+      
+      <span class="journey__anchor journey__anchor--context" data-anchor="context"></span>
+      <span class="journey__anchor journey__anchor--pet" data-anchor="pet"></span>
+      <div class="journey__stage" data-stage>
+
+        <section class="hero" aria-labelledby="hero-title" data-hero>
+          <div class="hero__copy" data-hero-copy>
+            <h1 id="hero-title">집중을 지키고,<br>시간을 이해하다.</h1>
+            <p class="hero__sub">할 일을 정하고 공부를 시작하세요.<br>딴짓할 땐 펫이 알려주고, 끝나면 어디에 시간을 썼는지 보여줍니다.</p>
+          </div>
+
+          
+          <div class="goalbar" role="img" aria-label="앱의 목표 입력창 미리보기. 목표: 데이터베이스 과제 끝내기, 50분" data-goalbar>
+            <span class="goalbar__label" aria-hidden="true">목표</span>
+            <span class="goalbar__text" aria-hidden="true" data-goal-src>데이터베이스 과제 끝내기</span>
+            <span class="goalbar__time" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.2 1.5"/></svg>
+              50분
+            </span>
+            <span class="goalbar__send" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5v-9M4.2 7.2 8 3.4l3.8 3.8"/></svg>
+            </span>
+          </div>
+        </section>
+
+        
+        <div class="portal-ring" aria-hidden="true" data-ring></div>
+        <span class="goal-fly" aria-hidden="true" data-goal-fly>데이터베이스 과제 끝내기</span>
+
+        
+        <div class="journey__world" data-world>
+
+        <section class="context" id="context" aria-labelledby="context-title" data-context>
+          <div class="context__inner wrap" data-context-inner>
+            <div class="context__copy" data-context-copy>
+              <h2 id="context-title">같은 앱이어도,<br>하는 일은 다르니까.</h2>
+              <p class="lead">어떤 앱을 켰는지가 아니라, 지금 무엇을 하는지 살펴봅니다.</p>
+
+              <dl class="verdict" data-verdict>
+                <div class="verdict__row">
+                  <dt>목표</dt>
+                  <dd data-goal-dst>데이터베이스 과제 끝내기</dd>
+                </div>
+                <div class="verdict__row">
+                  <dt>지금 화면</dt>
+                  <dd>
+                    <span data-verdict-screen>SQL JOIN 정리 문서</span>
+                    <span class="verdict__state" data-verdict-state data-state="related">목표 관련</span>
+                  </dd>
+                </div>
+              </dl>
+              <p class="footnote">이해를 돕기 위한 예시 화면입니다.</p>
+            </div>
+
+            
+            <div class="windows" data-windows data-front="study">
+              
+              <div class="win-slot win-slot--game" data-win-slot="game">
+              <button type="button" class="win" data-win="game" aria-pressed="false" aria-label="게임 영상 창을 앞으로 가져오기">
+                <span class="browser" aria-hidden="true">
+                  <span class="browser__bar">
+                    <span class="browser__lights"><i></i><i></i><i></i></span>
+                    <span class="browser__tab">스피드런 신기록 도전 - YouTube</span>
+                  </span>
+                  <span class="browser__address"><span class="browser__url">youtube.com/watch</span></span>
+                  <span class="browser__body yt">
+                    <span class="yt__top">
+                      <span class="yt__logo"><i></i>YouTube</span>
+                      <span class="yt__search"></span>
+                    </span>
+                    
+                    <span class="yt__player" data-game-slot>
+                      <canvas class="yt__canvas" width="320" height="180" data-game-canvas></canvas>
+                      <span class="yt__progress"><i></i></span>
+                    </span>
+                    <span class="yt__title">스피드런 신기록 도전, 마지막 스테이지 풀영상</span>
+                    <span class="yt__meta"><span class="yt__avatar"></span><span>게임 채널<br><small>조회수 12만회</small></span></span>
+                  </span>
+                </span>
+              </button>
+              </div>
+
+              
+              <div class="win-slot win-slot--study is-front" data-win-slot="study">
+              <button type="button" class="win" data-win="study" aria-pressed="true" aria-label="SQL JOIN 정리 문서 창을 앞으로 가져오기">
+                <span class="browser" aria-hidden="true">
+                  <span class="browser__bar">
+                    <span class="browser__lights"><i></i><i></i><i></i></span>
+                    <span class="browser__tab">SQL JOIN 정리</span>
+                  </span>
+                  <span class="browser__address"><span class="browser__url">dbnote.example/sql/join</span></span>
+                  <span class="browser__body doc">
+                    <span class="doc__path">데이터베이스 기초 / 4장</span>
+                    <span class="doc__title">LEFT JOIN으로 짝이 없는 행 찾기</span>
+                    <span class="doc__p">INNER JOIN은 양쪽에 모두 있는 행만 남깁니다. LEFT JOIN은 왼쪽 테이블의 행을 전부 남기고, 짝이 없으면 오른쪽을 NULL로 채웁니다.</span>
+                    <span class="doc__code"><b>SELECT</b> s.name, e.course_id
+<b>FROM</b> students <b>AS</b> s
+<b>LEFT JOIN</b> enrollments <b>AS</b> e
+  <b>ON</b> s.id = e.student_id
+<b>WHERE</b> e.course_id <b>IS NULL</b>;</span>
+                    <span class="doc__p">수강 신청을 하나도 하지 않은 학생만 결과에 남습니다.</span>
+                    <span class="doc__table">
+                      <span><b>name</b><b>course_id</b></span>
+                      <span><i>김하늘</i><i>NULL</i></span>
+                      <span><i>박도윤</i><i>NULL</i></span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+        <section class="pet-scene" id="pet" aria-labelledby="pet-title" data-pet-scene>
+          <div class="pet-scene__inner wrap" data-pet-inner>
+            <div class="section-head section-head--center" data-pet-head>
+              <h2 id="pet-title">집중이 흐트러질 땐,<br>펫이 나설 차례.</h2>
+              <p class="lead">목표에서 벗어나면, 화면 위의 작은 친구가 다시 집중하도록 알려줍니다.</p>
+            </div>
+
+            <div class="desktop-wrap" data-desktop-wrap role="img" aria-label="macOS 화면에서 게임 영상을 보는 동안 펫이 화면 위에 나타나 브라우저 창을 세 번 두드리고 돌아가는 시연">
+              
+              <div class="desktop" aria-hidden="true" data-desktop>
+                <div class="desktop__menubar" data-desktop-menubar>
+                  <span class="desktop__menu"><b>Chrome</b><span>파일</span><span>편집</span><span>보기</span></span>
+                  <span class="desktop__clock">오후 3:24</span>
+                </div>
+              </div>
+
+              
+              <div class="desktop__window desktop__window--back" aria-hidden="true" data-desk-slot="study">
+                <div class="browser">
+                  <span class="browser__bar"><span class="browser__lights"><i></i><i></i><i></i></span><span class="browser__tab">SQL JOIN 정리</span></span>
+                  <span class="browser__address"><span class="browser__url">dbnote.example/sql/join</span></span>
+                  <span class="browser__body doc">
+                    <span class="doc__path">데이터베이스 기초 / 4장</span>
+                    <span class="doc__title">LEFT JOIN으로 짝이 없는 행 찾기</span>
+                    <span class="doc__p">INNER JOIN은 양쪽에 모두 있는 행만 남깁니다.</span>
+                  </span>
+                </div>
+              </div>
+              <div class="desktop__window desktop__window--front" aria-hidden="true" data-desk-slot="game">
+                <div class="browser">
+                  <span class="browser__bar"><span class="browser__lights"><i></i><i></i><i></i></span><span class="browser__tab">스피드런 신기록 도전 - YouTube</span></span>
+                  <span class="browser__address"><span class="browser__url">youtube.com/watch</span></span>
+                  <span class="browser__body yt">
+                    <span class="yt__top"><span class="yt__logo"><i></i>YouTube</span><span class="yt__search"></span></span>
+                    <span class="yt__player">
+                      <canvas class="yt__canvas" width="320" height="180" data-game-canvas></canvas>
+                      <span class="yt__progress"><i></i></span>
+                    </span>
+                    <span class="yt__title">스피드런 신기록 도전, 마지막 스테이지 풀영상</span>
+                  </span>
+                </div>
+              </div>
+
+              
+              <div class="desktop__overlay" data-pet-stage aria-hidden="true">
+                <canvas class="pet-layer" data-pet-canvas></canvas>
+                <canvas class="crack-layer" data-crack-canvas></canvas>
+                <img class="pet-still" src="assets/pet/combo/frames/combo_01.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <div class="pet-controls" data-pet-controls>
+              <button type="button" class="btn btn--ghost" data-pet-replay>다시 보기</button>
+            </div>
+          </div>
+        </section>
+
+        </div>
+      </div>
+    </div>
+
+    
+    <section class="section" id="activity" aria-labelledby="activity-title">
+      <div class="wrap">
+        <div class="section-head section-head--split">
+          <h2 id="activity-title">어디에 시간을 썼는지, 한눈에.</h2>
+          <p class="lead">세션이 끝나면 어떤 활동을 얼마나 했는지 보여줍니다. 목표에서 벗어난 시간도 따로 확인할 수 있습니다.</p>
+        </div>
+
+        
+        <figure class="app-shot" data-slot="activityScreenshot">
+          <div class="app-window" data-mock="planned" role="img" aria-label="세션 회고 화면 예시. 50분 세션 중 목표 관련 38분, 목표와 무관 7분, 판단 불확실 2분, 관찰 불가 3분.">
+            <div class="app-window__bar" aria-hidden="true">
+              <span class="browser__lights"><i></i><i></i><i></i></span>
+              <span class="app-window__title">세션 회고</span>
+            </div>
+            <div class="review" aria-hidden="true">
+              <div class="review__head">
+                <div>
+                  <p class="review__goal">데이터베이스 과제 끝내기</p>
+                  <p class="review__when">오후 2:40 ~ 3:30</p>
+                </div>
+                <dl class="review__totals">
+                  <div><dt>전체 세션</dt><dd>50분</dd></div>
+                  <div data-k="related"><dt>목표 관련</dt><dd>38분</dd></div>
+                  <div data-k="off"><dt>목표와 무관</dt><dd>7분</dd></div>
+                  <div data-k="unsure"><dt>판단 불확실</dt><dd>2분</dd></div>
+                  <div data-k="blind"><dt>관찰 불가</dt><dd>3분</dd></div>
+                </dl>
+              </div>
+
+              <div class="timeline" data-timeline>
+                <div class="timeline__bar">
+                  <i data-k="related" style="flex:14"></i>
+                  <i data-k="related" style="flex:8"></i>
+                  <i data-k="off" style="flex:7"></i>
+                  <i data-k="related" style="flex:12"></i>
+                  <i data-k="blind" style="flex:3"></i>
+                  <i data-k="unsure" style="flex:2"></i>
+                  <i data-k="related" style="flex:4"></i>
+                </div>
+                <div class="timeline__axis"><span>2:40</span><span>2:50</span><span>3:00</span><span>3:10</span><span>3:20</span><span>3:30</span></div>
+              </div>
+
+              <table class="log">
+                <thead><tr><th>시간</th><th>앱</th><th>내용</th><th>판단</th><th>소요</th></tr></thead>
+                <tbody>
+                  <tr><td>2:40</td><td>VS Code</td><td>join_practice.sql</td><td data-k="related">목표 관련</td><td>14분</td></tr>
+                  <tr><td>2:54</td><td>Chrome</td><td>SQL JOIN 정리</td><td data-k="related">목표 관련</td><td>8분</td></tr>
+                  <tr><td>3:02</td><td>Chrome</td><td>YouTube, 스피드런 신기록 도전</td><td data-k="off">목표와 무관</td><td>7분</td></tr>
+                  <tr><td>3:09</td><td>VS Code</td><td>join_practice.sql</td><td data-k="related">목표 관련</td><td>12분</td></tr>
+                  <tr><td>3:21</td><td>화면 잠금</td><td></td><td data-k="blind">관찰 불가</td><td>3분</td></tr>
+                  <tr><td>3:24</td><td>Chrome</td><td>검색 결과</td><td data-k="unsure">판단 불확실</td><td>2분</td></tr>
+                  <tr><td>3:26</td><td>VS Code</td><td>join_practice.sql</td><td data-k="related">목표 관련</td><td>4분</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+            <figcaption class="footnote">사용 흐름을 보여 주는 예시 화면입니다.</figcaption>
+        </figure>
+
+        <div class="pair">
+          <div>
+            <h3>활동 타임라인</h3>
+            <p>어떤 앱과 콘텐츠를 오갔는지 시간 순서대로 확인합니다.</p>
+          </div>
+          <div>
+            <h3>집중과 이탈</h3>
+            <p>목표와 관련된 활동, 벗어난 활동에 쓴 시간을 나눠 보여줍니다. 화면 내용으로 추정한 값이며, 실제 집중도를 측정한 것은 아닙니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="privacy" aria-labelledby="ai-title">
+      <div class="wrap">
+        <div class="section-head section-head--center">
+          <h2 id="ai-title">AI는 어디에 쓰일까요?</h2>
+          <p class="lead">설정한 목표와 화면의 내용을 비교해 지금 하는 일을 판단합니다.</p>
+        </div>
+
+        <div class="flow" role="img" aria-label="목표와 화면 활동을 AI가 비교해 목표 관련, 목표와 무관, 판단 불확실 중 하나로 추정하는 흐름">
+          <div class="flow__col flow__col--in" aria-hidden="true">
+            <div class="flow__item"><small>목표</small>데이터베이스 과제 끝내기</div>
+            <div class="flow__item"><small>화면 활동</small>Chrome, SQL JOIN 정리</div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__node" aria-hidden="true">관련성 판단<small>AI 모델</small></div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <ul class="flow__col flow__col--out" aria-hidden="true">
+            <li data-k="related">목표 관련</li>
+            <li data-k="off">목표와 무관</li>
+            <li data-k="unsure">판단 불확실</li>
+          </ul>
+        </div>
+
+        <p class="flow__note">판단은 추정입니다. 확신하기 어려우면 판단 불확실로, 화면을 볼 수 없을 때는 관찰 불가로 따로 표시합니다. 이 과정에서 화면 정보가 외부 AI 서비스로 전송될 수 있습니다.</p>
+
+        <div class="control">
+          <div class="control__copy">
+            <h2 id="control-title">화면을 살펴도,<br>제어는 직접.</h2>
+            <p class="lead">화면 관찰은 직접 시작하고 중지할 수 있습니다.</p>
+
+            
+            <dl class="facts">
+              <div><dt>화면 관찰</dt><dd>macOS에서 권한을 허용해야 관찰할 수 있습니다. 권한은 시스템 설정에서 언제든 거둘 수 있습니다.</dd></div>
+              <div><dt>AI 분석과 전송</dt><dd>AI 분석에 동의하면 목표와 현재 창 이미지가 CUSTOP 서버를 거쳐 OpenAI로 전송됩니다. 동의하지 않고 타이머만 사용할 수도 있습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</dd></div>
+              <div><dt>Chrome 확장</dt><dd>선택 사항입니다. 화면 분석과는 따로 연결합니다.</dd></div>
+              <div><dt>영상 자동 정지</dt><dd>앱의 설정에서 사용할 브라우저나 IINA를 연결해야 동작하며, 아직 안정화 중입니다. 펫의 등장과는 별개의 기능입니다.</dd></div>
+              <div><dt>기록 보관과 삭제</dt><dd>목표, 세션 시간, 활동과 판단 결과는 내 Mac에 남고, 화면 이미지 원본은 저장하지 않습니다. 자동 삭제와 세션별 삭제는 아직 없으며, 전체 기록을 지우는 방법은 <a href="privacy.html#delete">개인정보처리방침</a>에 있습니다.</dd></div>
+            </dl>
+          </div>
+
+          
+          <figure class="app-shot app-shot--settings" data-slot="settingsScreenshot">
+            <div class="app-window" data-mock="planned" role="img" aria-label="설정 화면 예시. 화면 관찰 권한, 관찰 상태, AI 분석, Chrome 확장, 영상 자동 정지, 기록 보관이 각각 별도 항목으로 나뉘어 있다.">
+              <div class="app-window__bar" aria-hidden="true">
+                <span class="browser__lights"><i></i><i></i><i></i></span>
+                <span class="app-window__title">설정</span>
+              </div>
+              <div class="settings" aria-hidden="true">
+                <p class="settings__group">화면</p>
+                <div class="settings__row"><div><b>화면 기록 권한</b><small>macOS 시스템 설정에서 관리</small></div><span class="settings__value" data-k="related">허용됨</span></div>
+                <div class="settings__row"><div><b>관찰 상태</b><small>세션을 끝내면 함께 중지</small></div><span class="settings__value">관찰 중</span></div>
+                <p class="settings__group">분석</p>
+                <div class="settings__row"><div><b>AI 분석</b><small>화면 정보가 외부 AI 서비스로 전송될 수 있음</small></div><span class="settings__value">사용</span></div>
+                <p class="settings__group">브라우저</p>
+                <div class="settings__row"><div><b>Chrome 확장</b><small>분석과 별도로 연결</small></div><span class="settings__value" data-k="muted">연결 안 됨</span></div>
+                <div class="settings__row"><div><b>영상 자동 정지</b><small>브라우저나 IINA 연결 필요</small></div><span class="settings__value" data-k="muted">안정화 중</span></div>
+                <p class="settings__group">기록</p>
+                <div class="settings__row"><div><b>보관과 삭제</b></div><span class="settings__value" data-k="muted">준비 중</span></div>
+              </div>
+            </div>
+            <figcaption class="footnote">구성을 설명하기 위한 예시 화면입니다.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <div class="faq__list" data-faq>
+          <noscript><p class="lead">질문 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <h2 id="download-title">이제, 집중할 시간.</h2>
+        <p class="lead">컴퓨터에서 시작하는 새로운 집중 습관.</p>
+        <div class="download__action">
+          <p class="download__notice" id="download-notice">AI 분석에 동의하면 목표와 현재 창 이미지를 CUSTOP 서버를 거쳐 OpenAI에 보냅니다. 타이머만 사용할 수도 있습니다.</p>
+          <a class="btn btn--large" aria-describedby="download-state download-notice" href="https://github.com/janghee1112/custop/releases/download/v0.8.43/CUSTOP-0.8.43-macOS26-AppleSilicon.zip">macOS 다운로드</a>
+          <p class="download__state" id="download-state" data-download-state>Apple Silicon(M 시리즈) · macOS 26 이상 · ZIP 152 MB</p>
+          <nav class="download__links" aria-label="개인정보와 지원">
+            <a href="privacy.html">개인정보처리방침</a>
+            <a href="support.html">지원 및 문의</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="logo logo--small">CUSTOP</span>
+      <nav class="site-footer__links" aria-label="개인정보와 지원">
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="support.html">지원 및 문의</a>
+      </nav>
+      
+      <span>© 2026 CUSTOP</span>
+    </div>
+  </footer>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

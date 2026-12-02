@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>지원 및 문의 | CUSTOP</title>
+  <meta name="description" content="CUSTOP을 쓰다가 막힐 때 먼저 확인할 설정과 문의 양식.">
+  <meta name="theme-color" content="#F8F7F3">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header site-header--page">
+    <div class="site-header__inner">
+      <a class="logo" href="./" aria-label="CUSTOP 홈으로">CUSTOP</a>
+      
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴" data-site-nav>
+        <a href="./#context">기능</a>
+        <a href="privacy.html">개인정보</a>
+        <a href="./#faq">FAQ</a>
+        <a href="support.html" aria-current="page">지원</a>
+      </nav>
+      <span class="header-cta">
+        <a class="btn btn--small" href="https://github.com/janghee1112/custop/releases/download/v0.8.43/CUSTOP-0.8.43-macOS26-AppleSilicon.zip">macOS 다운로드</a>
+      </span>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기" hidden>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap page__grid">
+      <div class="page__aside">
+        <h1>지원 및 문의</h1>
+        <p class="lead">CUSTOP을 쓰다가 막히는 부분이 있으면 알려 주세요.</p>
+      </div>
+
+      <article class="doc">
+        <section aria-labelledby="help-title">
+          <h2 id="help-title">먼저 확인해 보세요</h2>
+          <div class="help">
+            <div>
+              <h3>화면을 읽지 못해요</h3>
+              <p>앱의 <span class="menu-path">설정 → 화면과 기록</span>에서 화면 기록 권한이 허용되어 있는지 확인해 주세요.</p>
+            </div>
+            <div>
+              <h3>AI 분석이 시작되지 않아요</h3>
+              <p><span class="menu-path">설정 → AI와 전송</span>에서 전송에 동의했는지, AI 연결 상태가 정상인지 확인해 주세요.</p>
+            </div>
+            <div>
+              <h3>영상 자동 정지를 쓰고 싶어요</h3>
+              <p><span class="menu-path">설정 → 앱 연결</span>에서 사용할 브라우저나 IINA를 연결하는 방법을 확인해 주세요. 화면 분석과 고양이 알림은 확장 없이도 쓸 수 있습니다.</p>
+            </div>
+          </div>
+          <p class="help__more">어떤 정보를 보내는지, 기록을 어떻게 지우는지는 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p>
+        </section>
+
+        
+        <section id="ask" aria-labelledby="ask-title">
+          <h2 id="ask-title">문의 보내기</h2>
+          <p>해결되지 않았다면 알려 주세요. 로그인 없이 보낼 수 있습니다.</p>
+
+          <form class="contact-form" data-contact-form novalidate>
+            <div class="field">
+              <label for="contact-email">답장 받을 이메일</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="contact-email-error">
+              <p class="field__error" id="contact-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="contact-message">문의 내용</label>
+              <textarea id="contact-message" name="message" rows="7" required maxlength="5000" aria-describedby="contact-message-error"></textarea>
+              <p class="field__error" id="contact-message-error" hidden></p>
+            </div>
+            
+            <div class="contact-form__trap" aria-hidden="true">
+              <label for="contact-gotcha">비워 두세요</label>
+              <input id="contact-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="contact-form__actions">
+              <button type="submit" class="btn" disabled>문의 보내기</button>
+              <p class="contact-form__status" data-contact-status role="status" aria-live="polite"></p>
+            </div>
+          </form>
+          <p class="contact-done" data-contact-done tabindex="-1" role="status" hidden></p>
+
+          <p class="contact-form__note">입력한 이메일과 문의 내용은 문의에 답변하는 데 사용합니다. <a href="privacy.html#inquiry">개인정보처리방침</a></p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a class="logo logo--small" href="./">CUSTOP</a>
+      <nav class="site-footer__links" aria-label="개인정보와 지원">
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="support.html" aria-current="page">지원 및 문의</a>
+      </nav>
+      <span>© 2026 CUSTOP</span>
+    </div>
+  </footer>
+
+  <script type="module" src="scripts/contact-form.js"></script>
+  <script type="module" src="scripts/page.js"></script>
+</body>
+</html>

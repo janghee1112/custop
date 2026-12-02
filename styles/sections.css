@@ -1,0 +1,428 @@
+/* ───────── 공통 섹션 ───────── */
+.section { padding-block: var(--section-y); }
+
+.section-head { margin-bottom: clamp(36px, 5vw, 64px); }
+.section-head .lead { margin-top: 18px; max-width: 34em; }
+
+.section-head--center { text-align: center; }
+.section-head--center .lead { margin-inline: auto; }
+
+.section-head--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27em);
+  gap: 24px 64px;
+  align-items: end;
+}
+.section-head--split .lead { margin-top: 0; }
+
+@media (max-width: 859px) {
+  .section-head--split { grid-template-columns: 1fr; }
+}
+
+/* ───────── 1 + 2. Hero → 맥락 판단 ─────────
+   기본값은 "정적" 배치(Hero 다음에 맥락 섹션이 이어지는 일반 문서 흐름).
+   scripts/scroll-journey.js 가 조건이 맞을 때만 .is-pinned 를 붙여 고정 무대로 바꾼다.
+   → JS 없음 / reduced motion / 낮은 화면에서도 내용은 그대로 보인다. */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 24px) var(--gutter) 168px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero__copy { will-change: transform, opacity; }
+.hero__sub {
+  margin-top: 26px;
+  font-size: var(--lead);
+  line-height: 1.65;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+/* 목표 입력창 미리보기: 입력 요소가 아니라 그림이다 */
+.goalbar {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(32px, 6.5svh, 60px);
+  width: min(600px, calc(100% - var(--gutter) * 2));
+  height: 64px;
+  margin-left: calc(min(600px, calc(100% - var(--gutter) * 2)) / -2);
+  padding: 0 12px 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-frame);
+  box-shadow: var(--shadow-window);
+  text-align: left;
+  cursor: default;
+  user-select: none;
+}
+.goalbar__label { font-size: .875rem; color: var(--faint); font-weight: 500; }
+.goalbar__text, .goal-fly, [data-goal-dst] {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.goalbar__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.goalbar__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.goalbar__send {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-button);
+  background: var(--accent);
+  color: #fff;
+}
+@media (max-width: 420px) {
+  .goalbar { padding-left: 16px; gap: 10px; }
+  .goalbar__text, .goal-fly, [data-goal-dst] { font-size: 1rem; }
+}
+
+.portal-ring, .goal-fly { display: none; }
+
+.context { padding-block: var(--section-y); }
+.context__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 33fr) minmax(0, 67fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.context__copy .lead { margin-top: 18px; }
+
+.verdict {
+  margin-top: clamp(24px, 3.4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.verdict__row {
+  display: grid;
+  grid-template-columns: 5.25em 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.verdict dt { font-size: .875rem; color: var(--faint); }
+.verdict dd { font-size: 1rem; font-weight: 500; }
+.verdict__state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: var(--accent-ink);
+}
+.verdict__state::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.verdict__state[data-state="off"] { color: var(--off-ink); }
+.verdict__state.is-changing { animation: verdict-in .32s var(--ease-out); }
+@keyframes verdict-in { from { opacity: 0; transform: translateY(4px); } }
+
+.context .footnote { margin-top: 12px; }
+
+@media (max-width: 859px) {
+  .context__inner { grid-template-columns: 1fr; gap: 28px; }
+  .verdict { margin-top: 20px; }
+  .verdict__row { padding: 10px 0; }
+}
+
+/* 낮은 폰 화면(높이 700px 이하): 설명과 창이 한 화면에 들어오도록 간격을 조인다.
+   들어가지 않으면 고정 무대 대신 정적 배치로 남기 때문이다 */
+@media (max-width: 859px) and (max-height: 700px) {
+  .context__inner { gap: 16px; }
+  .context__copy .lead { margin-top: 12px; }
+  .verdict { margin-top: 14px; }
+  .verdict__row { padding: 8px 0; }
+  .context .footnote { margin-top: 8px; }
+}
+
+/* ── 고정 무대 모드 ──
+   무대 하나에 장면 셋(Hero, 맥락 판단, 펫 개입)이 겹쳐 있고, scripts/scroll-journey.js 가
+   스크롤 진행도에 따라 각 요소의 위치만 바꾼다. 스크롤 거리는 tokens.css 의 --pin-* . */
+.journey.is-pinned { height: calc(100svh * (1 + var(--pin-a) + var(--pin-hold) + var(--pin-b))); }
+
+/* 무대 안의 장면은 화면에 붙어 있어서 문서상의 위치가 없다. 앵커가 도착할 자리를 따로 둔다.
+   (html 의 scroll-padding-top 만큼 아래에 두어야 정확히 그 스크롤 위치에 선다) */
+.journey { position: relative; }
+.journey__anchor { display: none; }
+.journey.is-pinned .journey__anchor {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 1px; height: 1px;
+  pointer-events: none;
+}
+.journey.is-pinned .journey__anchor--context { top: calc(100svh * var(--pin-a) + var(--header-h) + 16px); }
+.journey.is-pinned .journey__anchor--pet { top: calc(100svh * (var(--pin-a) + var(--pin-hold) + var(--pin-b)) + var(--header-h) + 16px); }
+.journey.is-pinned .journey__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.journey.is-pinned .hero { position: absolute; inset: 0; min-height: 0; }
+.journey.is-pinned .goalbar {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  z-index: 4;
+  will-change: transform, opacity;
+}
+.journey.is-pinned .goalbar__text { visibility: hidden; }
+
+.journey.is-pinned .portal-ring {
+  display: block;
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 2;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+.journey.is-pinned .goal-fly {
+  display: block;
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 2번과 3번 장면을 함께 담는 층. 안쪽 요소들의 z-index 는 모두 이 층 안에서 겨룬다:
+   데스크톱 배경(1) < 맥락 섹션과 창(2) < 펫 장면의 제목, 펫, 버튼(3) */
+.journey.is-pinned .journey__world { position: absolute; inset: 0; z-index: 3; }
+.journey.is-pinned:not(.is-settled) .journey__world {
+  pointer-events: none;
+  will-change: transform, clip-path, opacity;
+}
+
+.journey.is-pinned .context {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding-block: calc(var(--header-h) + 12px) 20px;
+  display: flex;
+  align-items: center;
+}
+.journey.is-pinned:not(.is-settled) [data-goal-dst] { visibility: hidden; }
+.journey.is-pinned.is-settled .goal-fly,
+.journey.is-pinned.is-settled .portal-ring { visibility: hidden; }
+.journey.is-pinned.is-past-hero .hero { visibility: hidden; }
+
+/* 창이 데스크톱 쪽으로 넘어간 뒤에는 고르는 데모가 아니라 시연의 일부다 */
+.journey.is-pinned.is-desk .windows { pointer-events: none; }
+
+/* 펫 장면은 같은 무대에 겹쳐 있다가, 창이 도착하는 동안 드러난다.
+   이 요소에 transform, opacity, z-index 를 주지 말 것: 쌓임 맥락이 생기면 펫이 창 위로 올라오지 못한다. */
+.journey.is-pinned .pet-scene {
+  position: absolute;
+  inset: 0;
+  padding-block: calc(var(--header-h) + 16px) 20px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.journey.is-pinned.is-desk-ready .pet-controls { pointer-events: auto; }
+.journey.is-pinned .desktop__window > .browser { display: none; }
+
+/* ───────── 3. 펫 ───────── */
+.pet-scene { padding-block: clamp(72px, 8vw, 112px) var(--section-y); }
+.pet-scene .section-head { position: relative; z-index: 3; margin-bottom: clamp(24px, 3vw, 40px); }
+.pet-controls { position: relative; z-index: 3; display: flex; justify-content: center; margin-top: 24px; }
+
+/* ───────── 4. 활동 ───────── */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 64px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.pair > div { border-top: 1px solid var(--line); padding-top: 22px; }
+.pair p { margin-top: 8px; color: var(--muted); max-width: 30em; }
+@media (max-width: 699px) { .pair { grid-template-columns: 1fr; } }
+
+/* ───────── 5. AI / 개인정보 ───────── */
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.2vw, 28px);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.flow small {
+  display: block;
+  font-size: var(--small);
+  font-weight: 500;
+  color: var(--faint);
+  letter-spacing: 0;
+}
+.flow__col { display: grid; gap: 12px; }
+.flow__item {
+  padding: 13px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  min-width: 15em;
+}
+.flow__node {
+  padding: 22px 26px;
+  border-radius: var(--r-control);
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+}
+.flow__node small { color: rgba(255, 255, 255, .62); margin-top: 2px; }
+.flow__arrow {
+  position: relative;
+  flex: 0 0 clamp(28px, 5vw, 64px);
+  height: 1px;
+  background: var(--line-strong);
+}
+.flow__arrow::after {
+  content: "";
+  position: absolute;
+  right: 0; top: 50%;
+  width: 7px; height: 7px;
+  border-top: 1px solid var(--faint);
+  border-right: 1px solid var(--faint);
+  transform: translateY(-50%) rotate(45deg);
+}
+.flow__col--out li { display: flex; align-items: center; gap: 10px; }
+.flow__col--out li::before,
+.review__totals div[data-k] dt::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 3px;
+  background: var(--k, var(--ink));
+  flex: none;
+}
+[data-k="related"] { --k: var(--accent); }
+[data-k="off"] { --k: var(--off); }
+[data-k="unsure"] { --k: var(--unsure); }
+[data-k="blind"] { --k: var(--blind); }
+
+.flow__note {
+  max-width: 38em;
+  margin: clamp(28px, 4vw, 44px) auto 0;
+  text-align: center;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 759px) {
+  .flow { flex-direction: column; align-items: stretch; max-width: 340px; margin-inline: auto; }
+  .flow__item { min-width: 0; }
+  .flow__arrow { flex: none; align-self: center; width: 1px; height: 26px; }
+  .flow__arrow::after { right: auto; left: 50%; top: auto; bottom: 0; transform: translateX(-50%) rotate(135deg); }
+  .flow__col--out { justify-content: center; padding-left: 4px; }
+}
+
+.control {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: start;
+  margin-top: clamp(88px, 11vw, 152px);
+}
+.control__copy .lead { margin-top: 18px; }
+
+.facts { margin-top: clamp(28px, 3.6vw, 44px); border-top: 1px solid var(--line); }
+.facts > div { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-weight: 650; letter-spacing: -0.01em; }
+.facts dd { margin-top: 4px; color: var(--muted); font-size: .9375rem; line-height: 1.65; }
+
+@media (max-width: 899px) {
+  .control { grid-template-columns: 1fr; }
+}
+
+/* ───────── 6. FAQ ───────── */
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+  gap: 32px clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .faq h2 { position: sticky; top: calc(var(--header-h) + 40px); }
+}
+@media (max-width: 859px) { .faq { grid-template-columns: 1fr; } }
+
+.faq__list { border-bottom: 1px solid var(--line); }
+.faq__item { border-top: 1px solid var(--line); }
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 2px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { outline-offset: -2px; }
+
+/* 플러스 → 마이너스 */
+.faq__mark { position: relative; flex: none; width: 14px; height: 14px; }
+.faq__mark::before, .faq__mark::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 100%; height: 1.5px;
+  margin-top: -.75px;
+  background: var(--ink);
+  transition: transform .25s var(--ease-out);
+}
+.faq__mark::after { transform: rotate(90deg); }
+.faq__item[open] .faq__mark::after { transform: rotate(0deg); }
+
+.faq__answer { padding: 0 44px 26px 2px; color: var(--muted); max-width: 44em; }
+
+@supports (interpolate-size: allow-keywords) {
+  .faq__item { interpolate-size: allow-keywords; }
+  .faq__item::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height .3s var(--ease-out), content-visibility .3s allow-discrete;
+  }
+  .faq__item[open]::details-content { height: auto; }
+}
+
+/* ───────── 7. 다운로드 ───────── */
+.download { text-align: center; padding-block: clamp(120px, 15vw, 220px); }
+.download h2 { font-size: var(--h2-closing); }
+.download .lead { margin-top: 18px; }
+.download__action { margin-top: clamp(32px, 4vw, 48px); display: grid; justify-items: center; gap: 14px; }
+.download__state { font-size: .9375rem; color: var(--muted); }
+.download__notice { max-width: 30em; margin-bottom: 6px; font-size: .9375rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.download__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 4px; font-size: .9375rem; }
+.download__links a { color: var(--muted); text-underline-offset: 3px; }
+.download__links a:hover { color: var(--ink); }

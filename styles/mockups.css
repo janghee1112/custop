@@ -1,0 +1,417 @@
+/* 제품 화면을 본뜬 목업들: 브라우저 창, macOS 데스크톱, 펫과 균열 층, 앱 화면.
+   페이지에서 "떠 있는" 것은 이 파일의 요소뿐이다. */
+
+/* ───────── 브라우저 창 (폭에 비례해 내부가 함께 줄어든다) ───────── */
+.win, .desktop__window { container-type: inline-size; }
+
+.browser {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 11.2;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: clamp(8px, 2.4cqw, 14px);
+  overflow: hidden;
+  font-size: clamp(5.5px, 2.25cqw, 13.5px);
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow-window);
+  transition: box-shadow .22s ease;
+}
+.browser span, .browser i, .browser b, .browser small { display: block; font-style: normal; }
+
+.browser__bar {
+  display: flex !important;
+  align-items: flex-end;
+  gap: 1.4em;
+  height: 3.1em;
+  padding: 0 1.1em;
+  background: #EFEDE8;
+  flex: none;
+}
+.browser__lights { display: flex !important; gap: .5em; align-self: center; }
+.browser__lights i { width: .82em; height: .82em; border-radius: 50%; background: #D5D0C7; }
+.browser__tab {
+  height: 2.3em;
+  padding: .45em 1.1em 0;
+  max-width: 60%;
+  background: var(--surface);
+  border-radius: .7em .7em 0 0;
+  font-size: .86em;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.browser__address {
+  padding: .55em 1.1em;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.browser__url {
+  padding: .32em 1.1em;
+  background: #F3F1EC;
+  border-radius: 2em;
+  font-size: .86em;
+  color: var(--muted);
+}
+.browser__body { flex: 1; min-height: 0; overflow: hidden; }
+
+/* 공부 문서 */
+.doc { padding: 1.7em 2.4em; }
+.doc__path { font-size: .82em; color: var(--faint); }
+.doc__title { margin-top: .3em; font-size: 1.5em; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+.doc__p { margin-top: .8em; color: #4A4B45; max-width: 36em; }
+.doc__code {
+  margin-top: .9em;
+  padding: 1em 1.3em;
+  background: #F5F3EE;
+  border-radius: .7em;
+  font-family: var(--mono);
+  font-size: .9em;
+  line-height: 1.6;
+  white-space: pre;
+}
+.browser .doc__code b { display: inline; font-weight: 600; color: var(--accent-ink); }
+.doc__table { margin-top: .9em; width: 62%; border: 1px solid var(--line); border-radius: .5em; overflow: hidden; font-size: .9em; }
+.doc__table > span { display: grid !important; grid-template-columns: 1fr 1fr; }
+.doc__table > span + span { border-top: 1px solid var(--line); }
+.doc__table b, .doc__table i { padding: .32em .9em; }
+.doc__table b { background: #F5F3EE; font-weight: 600; }
+.doc__table i { font-family: var(--mono); }
+
+/* 영상 사이트 */
+.yt { padding: 0 1.6em 1.4em; }
+.yt__top { display: flex !important; align-items: center; gap: 2em; height: 3.2em; }
+.yt__logo { display: flex !important; align-items: center; gap: .4em; font-weight: 700; letter-spacing: -0.03em; }
+.yt__logo i {
+  position: relative;
+  width: 1.75em; height: 1.2em;
+  border-radius: .32em;
+  background: #E5382E;
+}
+.yt__logo i::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-38%, -50%);
+  border-left: .5em solid #fff;
+  border-top: .3em solid transparent;
+  border-bottom: .3em solid transparent;
+}
+.yt__search { flex: 0 1 46%; height: 2em; border: 1px solid var(--line); border-radius: 2em; }
+.yt__player {
+  position: relative;
+  aspect-ratio: 16 / 8.2;
+  border-radius: .8em;
+  overflow: hidden;
+  background: #1F2430;
+}
+.yt__canvas, .yt__player video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.yt__player video { image-rendering: auto; }
+.yt__progress {
+  position: absolute;
+  left: 1.2em; right: 1.2em; bottom: .9em;
+  height: .28em;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, .28);
+}
+.yt__progress i { width: 37%; height: 100%; border-radius: inherit; background: #E5382E; }
+.yt__title { margin-top: .8em; font-size: 1.2em; font-weight: 650; letter-spacing: -0.02em; }
+.yt__meta { display: flex !important; align-items: center; gap: .8em; margin-top: .6em; font-size: .9em; font-weight: 600; line-height: 1.35; }
+.yt__meta small { font-weight: 400; color: var(--muted); }
+.yt__avatar { width: 2.4em; height: 2.4em; border-radius: 50%; background: #D9D5CC; }
+
+/* ───────── 2. 겹친 창 두 개 ─────────
+   .win-slot : 자리. 고정 무대에서는 스크롤이 이 틀을 데스크톱 안의 자리까지 옮긴다 (전환 없음, 스크롤에 직접 묶임)
+   .win      : 버튼. 앞/뒤 상태, 호버, 눌림을 맡는다 (시간 기반 전환)
+   둘을 나눠 두어서 스크롤로 옮기는 중에도 앞뒤 전환이 겹쳐 재생될 수 있다. */
+.windows {
+  position: relative;
+  aspect-ratio: 100 / 67;
+}
+.win-slot {
+  position: absolute;
+  width: 73%;
+  z-index: 1;
+  perspective: 1800px;
+  transform-origin: 0 0;
+  --back: 1;
+}
+.win-slot--study { left: 0; bottom: 0; --tilt: 3deg; --out-x: -6%; --out-y: 6%; }
+.win-slot--game { right: 0; top: 0; --tilt: -3deg; --out-x: 6%; --out-y: -6%; }
+.win-slot.is-front { z-index: 2; --back: 0; }
+
+/* --back: 뒤에 있으면 1.  --flat: 데스크톱에 놓일수록 1 (기울기와 흐림이 사라진다) */
+.win {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: clamp(8px, 1.6vw, 14px);
+  cursor: pointer;
+  transform-origin: 50% 60%;
+  transform:
+    scale(calc(1 - .05 * var(--back) * (1 - var(--flat, 0))))
+    rotateY(calc(var(--tilt) * var(--back) * (1 - var(--flat, 0))));
+  transition:
+    transform .5s var(--ease-out),
+    translate .22s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.win .browser { position: relative; }
+.win .browser::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(248, 247, 243, .42);
+  opacity: calc(var(--back) * (1 - .8 * var(--flat, 0)));
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+
+.win-slot.is-front .win { cursor: default; }
+.win-slot.is-front .browser { box-shadow: var(--shadow-window-lift); }
+
+/* 뒤 창: 올리면 들리고, 누르는 동안 살짝 눌린다 */
+@media (hover: hover) {
+  .win-slot:not(.is-front) .win:hover { translate: 0 -8px; }
+  .win-slot:not(.is-front) .win:hover .browser { box-shadow: var(--shadow-window-lift); }
+  .win-slot:not(.is-front) .win:hover .browser::after { opacity: .2; }
+}
+.win-slot:not(.is-front) .win:active { transform: scale(.935) rotateY(var(--tilt)); transition-duration: .12s, .22s; }
+
+/* 앞으로 나오는 순간: 겹친 창 밖으로 잠깐 비켜났다가 제자리로 */
+.windows .win-slot .win.is-lifting {
+  transform: scale(.97) rotateY(0deg);
+  translate: var(--out-x) var(--out-y);
+  transition-duration: .2s, .2s;
+}
+
+@media (max-width: 859px) {
+  .windows { aspect-ratio: 100 / 74; }
+  .win-slot { width: 83%; }
+}
+@media (max-width: 859px) and (max-height: 700px) {
+  .windows { aspect-ratio: 100 / 70; }
+}
+
+/* ───────── 3. macOS 데스크톱 + 펫 ─────────
+   .desktop-wrap     크기와 자리를 정하는 틀
+   .desktop          배경화면과 메뉴바 (맨 아래)
+   .desktop__window  창 자리 (가운데)
+   .desktop__overlay 펫과 화면 균열 (맨 위) */
+.desktop-wrap {
+  position: relative;
+  /* 제목, 버튼과 함께 한 화면에 들어오도록 화면 높이에 맞춰 폭을 제한한다 */
+  width: min(100%, max(440px, calc((100svh - 392px) * var(--dw) / var(--dh))));
+  margin-inline: auto;
+  aspect-ratio: var(--dw) / var(--dh);
+
+  /* 배치 값. 화면 폭에 따라 이 묶음만 바꾼다.
+     2 → 3 전환의 도착 자리는 이 값으로 정해진 .desktop__window 를 재서 쓰고,
+     펫의 도착 자리, 타격 지점, 균열은 데스크톱 크기에서 계산한다 (scripts/pet-timeline.js) */
+  --dw: 16; --dh: 8.6;               /* 데스크톱 비율 */
+  --bl: 5;  --bt: 11; --bw: 42;      /* 뒤 창: 왼쪽, 위, 폭 (%) */
+  --fl: 24; --ft: 15; --fw: 48;      /* 앞 창: 왼쪽, 위, 폭 (%) */
+  --menubar-h: 2.5cqw; --menubar-font: clamp(5px, 1.1cqw, 13px);
+}
+
+/* 좁은 화면: 데스크톱을 세로로 더 높이고 창을 키운다 */
+@media (max-width: 599px) {
+  .desktop-wrap {
+    --dh: 12.5;
+    --bl: 3;  --bt: 9;  --bw: 56;
+    --fl: 14; --ft: 24; --fw: 64;
+    --menubar-h: 4.6cqw; --menubar-font: 2.2cqw;
+  }
+}
+.desktop {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  container-type: inline-size;
+  border: 1px solid var(--line-strong);
+  border-radius: clamp(10px, 1.6vw, 18px);
+  overflow: hidden;
+  background: linear-gradient(165deg, #DCE2DA 0%, #E6E3D8 55%, #ECE6DA 100%);
+  box-shadow: var(--shadow-window);
+}
+.desktop__menubar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--menubar-h);
+  min-height: 12px;
+  padding: 0 1.4cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, .55);
+  font-size: var(--menubar-font);
+  color: #3C3D38;
+}
+.desktop__menu { display: flex; gap: 1.6em; }
+.desktop__menu b { font-weight: 700; }
+.desktop__clock { font-variant-numeric: tabular-nums; }
+
+.desktop__window { position: absolute; z-index: 2; aspect-ratio: 16 / 11.2; }
+.desktop__window--back { left: calc(var(--bl) * 1%); top: calc(var(--bt) * 1%); width: calc(var(--bw) * 1%); }
+.desktop__window--front { left: calc(var(--fl) * 1%); top: calc(var(--ft) * 1%); width: calc(var(--fw) * 1%); }
+
+.desktop__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  container-type: size;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.6vw, 18px);
+  pointer-events: none;
+}
+
+/* 펫과 균열은 서로 다른 층이다. 그리는 것은 scripts/pet-player.js.
+   펫 층은 무대 전체를 쓰고(오른쪽 밖에서 들어오므로 무대 가장자리에서 잘린다),
+   균열 층은 이 상자 안에만 그려진다. 균열을 더 좁은 영역에 가두려면 .crack-layer 의 inset 만 바꾼다. */
+.pet-layer,
+.crack-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%; height: 100%;
+}
+.crack-layer { z-index: 1; border-radius: inherit; } /* 유리가 펫보다 앞에 있다 */
+
+/* 정지 그림. 재생기와 같은 규칙으로 놓는다: 그림 크기 512 * .95 * min(폭/1024, 높이/800),
+   발 기준점(256, 480)이 무대의 (50%, 92.5%) 에 온다 */
+.pet-still {
+  position: absolute;
+  left: 50%; top: 92.5%;
+  width: min(47.5cqw, 60.8cqh);
+  height: auto;
+  translate: -50% -93.75%;
+}
+.desktop__overlay.is-live .pet-still { display: none; }
+
+/* ───────── 4 · 5. 앱 화면 슬롯 ───────── */
+.app-shot figcaption { margin-top: 14px; }
+.app-shot > img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-frame);
+  box-shadow: var(--shadow-window);
+}
+
+.app-window {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-frame);
+  overflow: hidden;
+  box-shadow: var(--shadow-window);
+}
+.app-window__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.app-window__bar .browser__lights { display: flex; gap: 7px; }
+.app-window__bar .browser__lights i { display: block; width: 11px; height: 11px; border-radius: 50%; background: #DAD6CD; }
+.app-window__title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* 세션 회고 */
+.review { padding: clamp(20px, 3.4vw, 44px); }
+.review__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px 40px;
+}
+.review__goal { font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); font-weight: 700; letter-spacing: -0.025em; }
+.review__when { margin-top: 2px; font-size: .875rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.review__totals { display: flex; flex-wrap: wrap; gap: 14px clamp(18px, 2.6vw, 36px); }
+.review__totals dt { display: flex; align-items: center; gap: 7px; font-size: var(--small); color: var(--muted); }
+.review__totals dd { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+.timeline { margin-top: clamp(24px, 3vw, 36px); }
+.timeline__bar { display: flex; gap: 3px; height: clamp(28px, 3.6vw, 44px); }
+.timeline__bar i { background: var(--k); border-radius: 5px; min-width: 4px; }
+.timeline__bar i[data-k="blind"] {
+  background: repeating-linear-gradient(135deg, var(--blind) 0 4px, #EFECE6 4px 8px);
+}
+.timeline__axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: .75rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+/* 섹션에 처음 들어올 때 한 번, 시간 순서대로 채워진다 (JS 가 .will-reveal 을 붙였을 때만) */
+.timeline.will-reveal .timeline__bar { clip-path: inset(0 100% 0 0); }
+.timeline.will-reveal.is-in .timeline__bar { clip-path: inset(0 0 0 0); transition: clip-path 1.1s var(--ease-in-out); }
+
+.log {
+  width: 100%;
+  margin-top: clamp(20px, 2.6vw, 32px);
+  border-collapse: collapse;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.log th {
+  padding: 0 12px 10px 0;
+  text-align: left;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--faint);
+}
+.log td { padding: 9px 12px 9px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+.log th:last-child, .log td:last-child { text-align: right; padding-right: 0; }
+.log td:nth-child(1), .log td:nth-child(2) { color: var(--muted); white-space: nowrap; }
+.log td[data-k] { white-space: nowrap; font-weight: 600; }
+.log td[data-k]::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: var(--k);
+}
+@media (max-width: 599px) {
+  .log th:nth-child(3), .log td:nth-child(3) { display: none; }
+  .log { font-size: .8125rem; }
+}
+
+/* 설정 */
+.settings { padding: 8px clamp(18px, 2.4vw, 28px) 20px; }
+.settings__group { margin-top: 18px; font-size: .75rem; font-weight: 600; color: var(--faint); }
+.settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .9375rem;
+}
+.settings__row b { display: block; font-weight: 600; }
+.settings__row small { display: block; font-size: var(--small); color: var(--muted); }
+.settings__value { flex: none; font-size: .875rem; font-weight: 600; }
+.settings__value[data-k="related"] { color: var(--accent-ink); }
+.settings__value[data-k="muted"] { color: var(--faint); font-weight: 500; }

@@ -1,0 +1,51 @@
+/* 공통 디자인 토큰. 실제 앱 UI 색이 확정되면 이 파일만 맞추면 된다. */
+:root {
+  /* 색 */
+  --bg: #F8F7F3;
+  --surface: #FFFFFF;
+  --ink: #262823;
+  --muted: #6F6B66;
+  --faint: #9D988F;
+  --line: #E5E1DA;
+  --line-strong: #D6D1C8;
+
+  --accent: #53776A;        /* 유일한 강조색: 목표 관련 */
+  --accent-ink: #3E5C51;
+  --off: #B8875A;           /* 목표와 무관: 저채도 웜 */
+  --off-ink: #8F6238;
+  --unsure: #A9A49B;        /* 판단 불확실 */
+  --blind: #DDD9D1;         /* 관찰 불가 */
+
+  /* 타이포 */
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --h1: clamp(2.5rem, 1.35rem + 4.1vw, 4.25rem);     /* 40 → 68 */
+  --h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);      /* 28 → 40 */
+  --h2-closing: clamp(2.125rem, 1.3rem + 3vw, 3.5rem);
+  --lead: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);  /* 16 → 19 */
+  --body: 1rem;
+  --small: 0.8125rem;
+
+  /* 공간 */
+  --wrap: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-y: clamp(88px, 11vw, 168px);
+  --header-h: 64px;
+
+  /* 형태 */
+  --r-button: 10px;
+  --r-control: 12px;
+  --r-frame: 16px;
+  --shadow-window: 0 1px 2px rgba(38, 40, 35, .05), 0 18px 44px -18px rgba(38, 40, 35, .22);
+  --shadow-window-lift: 0 2px 4px rgba(38, 40, 35, .06), 0 30px 60px -20px rgba(38, 40, 35, .3);
+
+  /* 모션 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.6, 0, .2, 1);
+
+  /* 고정 무대의 스크롤 거리 (화면 높이의 배수) */
+  --pin-a: 1.15;    /* Hero → 맥락 판단 */
+  --pin-hold: .12;  /* 맥락 판단에서 아무것도 움직이지 않는 구간 */
+  --pin-b: .85;     /* 맥락 판단 → 펫 개입 */
+}
